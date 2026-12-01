@@ -2,479 +2,331 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ADN MetaStack Labs — Juan Carlos Pérez Martínez, MetaStack Engineer</title>
-<meta name="description" content="La historia de Juan Carlos Pérez Martínez, fundador de MetaStack Labs. Software que resuelve. Ingeniería que trasciende.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MetaStack Labs — Software que resuelve. Ingeniería que trasciende.</title>
+<meta name="description" content="MetaStack Labs: software a la medida con IA para contadores, abogados, ventas B2B y monitoreo geoespacial.">
 <style>
-  /* ===== 3 MODOS: oscuro / branding MetaStack Labs / Apple ===== */
-  :root{
-    --radius:14px; --radius-pill:30px;
-    --font-head:'Space Grotesk',system-ui,sans-serif;
-    --font-body:'Inter',system-ui,-apple-system,sans-serif;
-  }
-  /* 1) BRANDING ORIGINAL STACK LABS (por defecto) */
-  body[data-theme="brand"]{
-    --bg:#061127; --bg-card:#0b1a35; --bg-card-2:#0e2244;
-    --text:#e8ecf4; --text-muted:#8b9bb4;
-    --accent:#00ff41; --accent-2:#00d4ff; --accent-ink:#061127;
-    --border:#1a2f52; --highlight-bg:rgba(0,212,255,.15);
-    --glow:0 0 30px rgba(0,255,65,.20); --shadow:0 10px 30px rgba(0,0,0,.35);
-    --grad:linear-gradient(135deg,#00ff41,#00d4ff);
-    --hero-bg:radial-gradient(circle at 15% 50%,rgba(0,212,255,.08),transparent 25%),radial-gradient(circle at 85% 30%,rgba(0,255,65,.08),transparent 25%);
-  }
-  /* 2) OSCURO (neutro, sin neón) */
-  body[data-theme="dark"]{
-    --bg:#05070d; --bg-card:#0e131f; --bg-card-2:#131a29;
-    --text:#e6edf3; --text-muted:#9aa7b8;
-    --accent:#7c8cff; --accent-2:#5aa9ff; --accent-ink:#05070d;
-    --border:#232c3d; --highlight-bg:rgba(124,140,255,.16);
-    --glow:none; --shadow:0 10px 30px rgba(0,0,0,.45);
-    --grad:linear-gradient(135deg,#7c8cff,#5aa9ff);
-    --hero-bg:none;
-  }
-  /* 3) APPLE (claro, limpio, sin brillos) */
-  body[data-theme="apple"]{
-    --bg:#f5f5f7; --bg-card:#ffffff; --bg-card-2:#fbfbfd;
-    --text:#1d1d1f; --text-muted:#515154;
-    --accent:#0071e3; --accent-2:#42a5f5; --accent-ink:#ffffff;
-    --border:#d1d1d6; --highlight-bg:rgba(0,113,227,.10);
-    --glow:0 10px 30px rgba(0,0,0,.08); --shadow:0 10px 30px rgba(0,0,0,.08);
-    --grad:linear-gradient(135deg,#0071e3,#42a5f5);
-    --hero-bg:none;
-    --font-head:-apple-system,BlinkMacSystemFont,'SF Pro Display','Inter',sans-serif;
-    --font-body:-apple-system,BlinkMacSystemFont,'SF Pro Text','Inter',sans-serif;
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:var(--font-body);background:var(--bg);color:var(--text);line-height:1.7;-webkit-font-smoothing:antialiased;transition:background .4s,color .4s;background-image:var(--hero-bg)}
-  h1,h2,h3{font-family:var(--font-head);letter-spacing:-.02em}
-  a{color:var(--accent-2)}
-  /* Selector de tema */
-  .top-nav{padding:16px 20px;display:flex;justify-content:center;max-width:900px;margin:0 auto}
-  .theme-switch{display:flex;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-pill);padding:4px;gap:4px;box-shadow:var(--shadow)}
-  .theme-switch button{background:transparent;border:0;color:var(--text-muted);padding:8px 14px;border-radius:20px;cursor:pointer;font-weight:600;font-size:.88rem;font-family:var(--font-body);white-space:nowrap}
-  .theme-switch button.active{background:var(--grad);color:var(--accent-ink)}
-  .theme-switch button:focus-visible{outline:2px solid var(--accent-2);outline-offset:2px}
-  /* Hero / branding */
-  header{padding:28px 20px 56px;text-align:center;border-bottom:1px solid var(--border)}
-  .brand-badge{display:inline-flex;align-items:center;gap:8px;background:var(--bg-card);border:1px solid var(--border);border-radius:20px;padding:6px 14px;font-size:.82rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted);margin-bottom:22px}
-  .brand-badge i{width:9px;height:9px;border-radius:50%;background:var(--accent);display:inline-block}
-  .profile-photo{width:170px;height:170px;border-radius:50%;border:3px solid var(--accent);object-fit:cover;box-shadow:var(--glow);margin-bottom:24px;background:var(--bg-card)}
-  .slogan{font-size:1.9rem;font-weight:700;line-height:1.2;margin-bottom:14px}
-  .slogan span{color:var(--accent)}
-  body[data-theme="apple"] .slogan span{color:var(--accent)}
-  .author-line{font-size:1.1rem;color:var(--accent-2);font-weight:500}
-  .author-title{font-size:.92rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:.06em;margin-top:4px}
-  .hero-sub{max-width:620px;margin:18px auto 0;color:var(--text-muted);font-size:1rem}
-  .container{max-width:850px;margin:0 auto;padding:36px 20px 80px}
-  /* Reproductor */
-  .player{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);margin-bottom:34px}
-  .player-title{font-family:var(--font-head);font-weight:700;font-size:1.05rem;margin-bottom:4px}
-  .player-status{color:var(--text-muted);font-size:.92rem;min-height:1.4em}
-  .progress{height:8px;background:var(--border);border-radius:99px;overflow:hidden;margin:14px 0 6px}
-  .progress-bar{height:100%;width:0%;background:var(--grad);transition:width .3s}
-  .progress-label{font-size:.82rem;color:var(--text-muted);display:flex;justify-content:space-between}
-  .player-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:16px}
-  .btn-ctrl{background:var(--border);border:0;color:var(--text);min-width:44px;height:44px;border-radius:50%;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;font-size:1.05rem;padding:0 10px}
-  .btn-ctrl.play{background:var(--grad);color:var(--accent-ink);width:56px;height:56px;font-size:1.4rem}
-  .btn-ctrl.stop{border-radius:22px;font-size:.85rem;font-weight:600}
-  .voice-select{background:var(--bg-card);border:1px solid var(--border);color:var(--text);border-radius:8px;padding:8px;max-width:220px;font-family:var(--font-body)}
-  .volume-slider{width:90px;accent-color:var(--accent);cursor:pointer}
-  .speed-wrap{flex:1;min-width:220px}
-  .speed-slider{width:100%;accent-color:var(--accent);cursor:pointer}
-  .speed-ticks{display:flex;justify-content:space-between;font-size:.78rem;color:var(--text-muted);margin-top:2px}
-  .speed-ticks b{color:var(--text);font-weight:600}
-  .follow-btn{background:transparent;border:1px solid var(--border);color:var(--accent-2);padding:7px 12px;border-radius:20px;cursor:pointer;font-size:.82rem;font-weight:600}
-  /* Video de YouTube (Short vertical) */
-  .video-section{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:28px 24px;margin-bottom:34px;box-shadow:var(--shadow);text-align:center}
-  .video-section h2{font-size:1.35rem;margin-bottom:8px}
-  .video-section p{color:var(--text-muted);font-size:.98rem;margin-bottom:18px}
-  .video-wrap{position:relative;width:100%;max-width:360px;margin:0 auto;aspect-ratio:9/16;border-radius:var(--radius);overflow:hidden;border:1px solid var(--border);box-shadow:var(--shadow);background:#000}
-  .video-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-  .video-caption{margin-top:16px!important;margin-bottom:0!important;font-size:.9rem}
-  /* Secciones */
-  .content-section{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:32px 35px;margin-bottom:28px;box-shadow:var(--shadow);position:relative;transition:border-color .3s}
-  .content-section::before{content:'';position:absolute;top:0;left:0;width:4px;height:100%;background:var(--grad);border-radius:12px 0 0 12px}
-  .content-section.playing{border-color:var(--accent-2)}
-  .content-section h2{font-size:1.45rem;margin-bottom:18px;display:flex;gap:10px;align-items:center}
-  .content-section h2 span{color:var(--accent-2);font-size:1.15rem}
-  .content-section p{margin-bottom:18px;color:var(--text-muted);font-size:1.05rem;text-align:justify;padding:10px;margin-left:-10px;margin-right:-10px;border-radius:6px;transition:background-color .3s,box-shadow .3s}
-  .content-section p strong,.content-section p em{color:var(--text)}
-  .reading-highlight{background-color:var(--highlight-bg)!important;box-shadow:inset 0 0 0 2px var(--accent-2)!important;color:var(--text)!important}
-  .btn-read-section{background:transparent;border:1px solid var(--border);color:var(--accent-2);padding:8px 16px;border-radius:20px;cursor:pointer;font-size:.9rem;font-weight:600;display:inline-flex;gap:6px;margin-top:6px}
-  .btn-read-section:hover{border-color:var(--accent-2)}
-  .btn-read-section.active{background:var(--accent-2);color:var(--accent-ink);border-color:var(--accent-2)}
-  .cta-group{display:flex;gap:15px;justify-content:center;margin-top:40px;flex-wrap:wrap}
-  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 28px;border-radius:30px;font-size:1rem;font-weight:600;text-decoration:none;cursor:pointer;border:0}
-  .btn-primary{background:var(--grad);color:var(--accent-ink)}
-  .btn-outline{background:transparent;color:var(--text);border:1px solid var(--border)}
-  .btn-outline:hover{border-color:var(--accent-2);color:var(--accent-2)}
-  footer{text-align:center;color:var(--text-muted);font-size:.85rem;padding:0 20px 40px}
-  @media (max-width:600px){
-    .content-section{padding:24px 22px}
-    .slogan{font-size:1.6rem}
-    .theme-switch button{padding:8px 10px;font-size:.8rem}
-    .voice-select{max-width:100%;width:100%}
-  }
+:root{--bg:#050a05;--card:#0f1c0f;--bd:#1a331a;--tx:#e8f4e8;--mu:#8ba88b;--ac:#00ff41;--on:#001a05;--r:14px;--f:system-ui,'Segoe UI',sans-serif;--z:1}
+body[data-t=ventas]{--bg:#0a0e1a;--card:#121826;--bd:#1f2a45;--tx:#e8ecf4;--mu:#8b94ab;--ac:#00d4ff;--on:#00121a}
+body[data-t=contadores]{--bg:#f5f5f7;--card:#fff;--bd:#e5e5ea;--tx:#1d1d1f;--mu:#6e6e73;--ac:#0071e3;--on:#fff;--r:20px;--f:-apple-system,'SF Pro Display',system-ui,sans-serif}
+body[data-t=abogados]{--bg:#0d0d0f;--card:#17171a;--bd:#3a3220;--tx:#f1ebdc;--mu:#a99f86;--ac:#d4af37;--on:#1a1400;--r:4px;--f:Georgia,'Times New Roman',serif}
+body[data-t=callcenter]{--bg:#0c0a1f;--card:#15122e;--bd:#2a2554;--tx:#ece9ff;--mu:#9a95c9;--ac:#a78bfa;--on:#12082e}
+body[data-t=geo]{--bg:#06101c;--card:#0b1b2e;--bd:#16406a;--tx:#e6f1fb;--mu:#86a5c4;--ac:#ff8a3d;--on:#1a0a00}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;font-size:calc(16px*var(--z))}
+body{font-family:var(--f);background:var(--bg);color:var(--tx);line-height:1.6;transition:background .4s,color .4s}
+.w{max-width:1100px;margin:0 auto;padding:0 20px}
+a{color:var(--ac);text-decoration:none}
+.top{position:sticky;top:0;z-index:9;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(16px);border-bottom:1px solid var(--bd)}
+.top .w{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:8px;padding-bottom:8px;flex-wrap:wrap}
+.brand{font-weight:700;font-size:1.1rem;line-height:1.2}.brand b{color:var(--ac)}
+.brand small{display:block;font-size:.6rem;letter-spacing:.08em;text-transform:uppercase;color:var(--mu)}
+.menu{display:flex;gap:14px;flex-wrap:wrap;font-size:.85rem;font-weight:600}
+.menu a{color:var(--tx)}
+.menu a:hover{color:var(--ac)}
+.tools{display:flex;gap:6px;align-items:center}
+.sz{width:36px;height:36px;border-radius:8px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font-weight:700;cursor:pointer;font-size:.8rem}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:999px;background:var(--ac);color:var(--on);font-weight:700;font-size:.85rem;border:0;cursor:pointer;font-family:inherit}
+body[data-t=abogados] .btn,body[data-t=abogados] .tabs button{border-radius:2px}
+.btn.g{background:transparent;color:var(--tx);border:1px solid var(--bd)}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:12px 20px;max-width:1100px;margin:0 auto;scrollbar-width:none}
+.tabs button{flex:none;padding:9px 16px;border-radius:999px;border:1px solid var(--bd);background:transparent;color:var(--tx);font-weight:600;font-size:.85rem;cursor:pointer;font-family:inherit}
+.tabs button.on{background:var(--ac);color:var(--on);border-color:var(--ac)}
+.hero{text-align:center;padding:40px 0 24px}
+.hero h1{font-size:clamp(1.9rem,6vw,3.2rem);line-height:1.1;margin-bottom:14px}.hero h1 span{color:var(--ac)}
+.hero p{color:var(--mu);max-width:680px;margin:0 auto;font-size:1.05rem}
+.panel{background:var(--card);border:1px solid var(--ac);border-radius:var(--r);padding:20px;margin-bottom:22px}
+.panel li{margin:6px 0 0 18px;color:var(--mu)}
+.adn{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.adn .txt{flex:1;min-width:260px}
+.adn h2{font-size:1.3rem;margin-bottom:6px}
+.adn p{color:var(--mu);font-size:.95rem}
+.adn-video{align-items:flex-start}
+.adn-video .vid{flex:0 0 190px;width:190px;aspect-ratio:9/16;border-radius:var(--r);overflow:hidden;border:1px solid var(--bd);box-shadow:0 10px 30px rgba(0,0,0,.35);background:#000}
+.adn-video .vid iframe{width:100%;height:100%;border:0;display:block}
+.adn-video .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+@media (max-width:600px){.adn-video .vid{flex:0 0 150px;width:150px}}
+/* Mejoras 2026: tarjetas con tilt 3D y aparición al hacer scroll */
+.card{transform-style:preserve-3d;transition:transform .25s ease,box-shadow .25s ease;will-change:transform}
+.card:hover{box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.card{transition:none}}
+.levels{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-bottom:22px}
+.level{background:var(--card);border:1px solid var(--bd);border-radius:var(--r);padding:20px}
+.level.hot{border-color:var(--ac)}
+.level h3{font-size:1.15rem}
+.level .price{font-size:1.5rem;font-weight:800;margin:8px 0 2px}
+.level .price small{font-size:.85rem;font-weight:600;color:var(--mu)}
+.level p{color:var(--mu);font-size:.92rem;margin-bottom:10px}
+.level ul{margin:0 0 14px 18px;color:var(--mu);font-size:.9rem}
+.sec{margin-bottom:28px}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.sec-head h2{font-size:1.25rem}
+.sec-head p{color:var(--mu);font-size:.9rem}
+.sec-head button{background:none;border:0;color:var(--ac);font-weight:700;cursor:pointer;font-size:.9rem;font-family:inherit}
+.hrow{display:flex;gap:14px;overflow-x:auto;padding:4px 2px 14px;scroll-snap-type:x mandatory;scrollbar-width:thin}
+.hrow .card{flex:0 0 300px;scroll-snap-align:start}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:16px;padding-bottom:36px;align-items:start}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:var(--r);padding:22px;display:flex;flex-direction:column;gap:10px}
+body[data-t=contadores] .card{border:0;box-shadow:0 4px 24px rgba(0,0,0,.06)}
+.ch{display:flex;gap:12px;align-items:center}
+.ic{font-size:1.5rem;width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--ac) 14%,transparent)}
+.card h3{font-size:1.1rem;line-height:1.25}
+.pill{font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--ac)}
+.card p{color:var(--mu);font-size:.92rem}
+details summary{cursor:pointer;font-weight:700;color:var(--ac);font-size:.9rem;padding:4px 0;list-style:none}
+details summary::before{content:"＋ "}details[open] summary::before{content:"－ "}
+.long{border-top:1px dashed var(--bd);margin-top:8px;padding-top:12px}
+.long p{margin-bottom:10px}
+.long ul{margin:4px 0 12px 18px;color:var(--mu);font-size:.9rem}
+.pl{background:color-mix(in srgb,var(--ac) 8%,transparent);border:1px solid var(--bd);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:8px}
+.pl .r1{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.pl button{width:38px;height:38px;border-radius:50%;border:1px solid var(--bd);background:var(--card);color:var(--tx);cursor:pointer;font-size:.95rem}
+.pl button.p{background:var(--ac);color:var(--on);border:0}
+.pl .lb{font-size:.78rem;color:var(--mu);margin-left:auto}
+.pl input{width:100%;accent-color:var(--ac)}
+.eq{display:none;gap:2px;align-items:flex-end;height:18px}.pl.on .eq{display:flex}
+.eq i{width:3px;background:var(--ac);animation:e .8s infinite ease-in-out}.eq i:nth-child(2){animation-delay:.2s}.eq i:nth-child(3){animation-delay:.4s}
+@keyframes e{0%,100%{height:4px}50%{height:18px}}
+.acts{display:flex;gap:8px;flex-wrap:wrap;padding-top:4px}
+.acts .btn{padding:8px 14px;font-size:.8rem}
+.ct{text-align:center;padding:44px 20px;border:1px solid var(--bd);border-radius:var(--r);background:var(--card);margin-bottom:36px}
+.ct img{width:120px;height:120px;border-radius:50%;object-fit:cover;border:3px solid var(--ac);margin-bottom:12px}
+.ct .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+footer{text-align:center;color:var(--mu);font-size:.8rem;padding:22px 20px 36px;border-top:1px solid var(--bd)}
+footer a{color:var(--mu)}
+footer nav{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-bottom:10px}
 </style>
 </head>
-<body data-theme="brand">
-
-<div class="top-nav" role="group" aria-label="Modo de color">
-  <div class="theme-switch">
-    <button type="button" data-theme-btn="dark" onclick="setTheme('dark')">🌙 Oscuro</button>
-    <button type="button" data-theme-btn="brand" class="active" onclick="setTheme('brand')">⚡ MetaStack Labs</button>
-    <button type="button" data-theme-btn="apple" onclick="setTheme('apple')">🍎 Apple</button>
+<body data-t="neo">
+<div class="top"><div class="w">
+  <div class="brand">MetaStack <b>Labs</b><small>Software que resuelve. Ingeniería que trasciende.</small></div>
+  <nav class="menu" aria-label="Secciones">
+    <a href="#" onclick="go('neo');return false">Inicio</a>
+    <a href="https://adn-stack-labs.vercel.app/" target="_blank" rel="noopener">Cómo nace</a>
+    <a href="#" onclick="go('contadores');return false">Contadores</a>
+    <a href="#" onclick="go('abogados');return false">Abogados</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+  <div class="tools">
+    <button class="sz" onclick="zoom(-.1)" title="Letra más chica">A−</button>
+    <button class="sz" onclick="zoom(.1)" title="Letra más grande">A+</button>
+    <a class="btn" id="wa1" target="_blank" rel="noopener">WhatsApp</a>
   </div>
-</div>
-
-<header>
-  <div class="brand-badge"><i></i> MetaStack Labs · ADN</div>
-  <img class="profile-photo" src="https://raw.githubusercontent.com/celides/stack_labs-/main/ingjuanstacklabs.jpg" alt="Juan Carlos Pérez Martínez" onerror="this.src='https://ui-avatars.com/api/?name=JC+Perez&background=061127&color=00ff41&size=170'">
-  <div class="slogan">Software que resuelve.<br><span>Ingeniería que trasciende.</span></div>
-  <div class="author-line">Juan Carlos Pérez Martínez</div>
-  <div class="author-title">MetaStack Engineer, Fundador de MetaStack Labs</div>
-  <p class="hero-sub">La historia detrás de MetaStack Labs: del call center de una aerolínea a construir software a medida para abogados, contadores e industrias.</p>
-</header>
-
-<div class="container">
-
-  <!-- VIDEO: CÓMO NACE METASTACK LABS · PARTE 1 -->
-  <section class="video-section">
-    <h2>🎬 La historia en video</h2>
-    <p>Parte 1: del call center de una aerolínea a construir software que devuelve el tiempo. La historia completa está abajo, para leer o escuchar.</p>
-    <div class="video-wrap">
-      <iframe src="https://www.youtube.com/embed/tP5zWpVRoEI" title="Cómo nace MetaStack Labs — Parte 1" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
+</div></div>
+<nav class="tabs" id="tabs"></nav>
+<header class="w hero"><h1 id="h1"></h1><p id="hp"></p></header>
+<main class="w">
+  <div id="panel"></div>
+  <div id="home"></div>
+  <div class="grid" id="grid"></div>
+  <section class="ct" id="contacto">
+    <img src="https://raw.githubusercontent.com/celides/stack_labs-/main/ingjuanstacklabs.jpg" alt="Juan Carlos Pérez Martínez" onerror="this.style.display='none'">
+    <h2>Juan Carlos Pérez Martínez</h2>
+    <p style="color:var(--mu)">MetaStack Engineer · Fundador de MetaStack Labs · Querétaro, México</p>
+    <p style="margin-top:10px">¿Tienes un proceso manual que odias? Lo convertimos en una app a tu medida.</p>
+    <div class="row">
+      <a class="btn" id="wa2" target="_blank" rel="noopener">💬 WhatsApp 446 404 45 21</a>
+      <a class="btn g" href="mailto:metastacklabs@gmail.com?subject=Contacto%20desde%20MetaStack%20Labs">✉️ metastacklabs@gmail.com</a>
+      <a class="btn g" href="mailto:celides10@gmail.com?subject=Contacto%20desde%20MetaStack%20Labs">✉️ celides10@gmail.com</a>
     </div>
-    <p class="video-caption">Canal MetaStack Labs en YouTube — <a href="https://www.youtube.com/@MetaStackLabs" target="_blank" rel="noopener">@MetaStackLabs</a> · <a href="https://www.youtube.com/shorts/tP5zWpVRoEI" target="_blank" rel="noopener">Ver en YouTube</a></p>
   </section>
-
-  <!-- REPRODUCTOR CORREGIDO -->
-  <div class="player" id="player">
-    <div class="player-title">🎧 Escuchar la historia</div>
-    <div class="player-status" id="audio-status" role="status">Listo. Elige una voz y pulsa reproducir.</div>
-    <div class="progress" aria-hidden="true"><div class="progress-bar" id="progress-bar"></div></div>
-    <div class="progress-label"><span id="progress-text">0 / 0 fragmentos</span><span id="section-text">—</span></div>
-
-    <div class="player-row">
-      <button class="btn-ctrl play" id="play-btn" onclick="togglePlayPause()" aria-label="Reproducir o pausar">▶</button>
-      <button class="btn-ctrl stop" onclick="stopAudio()">■ Detener</button>
-      <button class="follow-btn" onclick="followReading()" title="Ir al párrafo que se está leyendo">📍 Seguir lectura</button>
-    </div>
-
-    <div class="player-row">
-      <span style="color:var(--text-muted);font-size:.9rem;white-space:nowrap">Velocidad <b id="speed-value" style="color:var(--text)">1x</b></span>
-      <div class="speed-wrap">
-        <input type="range" class="speed-slider" id="speed-control" min="0.5" max="2" step="0.05" value="1" oninput="changeSpeed(parseFloat(this.value))" aria-label="Velocidad de lectura">
-        <div class="speed-ticks"><span>🐢 0.5x</span><span>0.8x</span><span><b>1x</b></span><span>1.25x</span><span>1.5x</span><span>2x 🐇</span></div>
-      </div>
-    </div>
-
-    <div class="player-row">
-      <label for="lang-select" style="color:var(--text-muted);font-size:.9rem">Idioma:</label>
-      <select class="voice-select" id="lang-select" onchange="changeLang(this.value)">
-        <option value="es-MX" selected>Español</option>
-        <option value="en-US">English</option>
-        <option value="pt-BR">Português</option>
-        <option value="fr-FR">Français</option>
-        <option value="de-DE">Deutsch</option>
-      </select>
-      <label for="voice-select" style="color:var(--text-muted);font-size:.9rem">Voz:</label>
-      <select class="voice-select" id="voice-select" onchange="changeVoice(this.value)"></select>
-      <span style="color:var(--text-muted);font-size:.9rem">🔊</span>
-      <input type="range" class="volume-slider" id="volume-control" min="0" max="1" step="0.1" value="1" oninput="changeVolume(this.value)" aria-label="Volumen">
-    </div>
-  </div>
-
-  <div id="story-container">
-    <section class="content-section" id="section-1">
-      <h2><span>01.</span> El Primer Creyente (El Abogado)</h2>
-      <p>Todo comenzó en las trincheras de un call center de una aerolínea nacional. Mi día a día era una espiral de tareas repetitivas: recolectar datos, hacer cálculos, redactar los mismos comentarios. En lugar de quejarme, me pregunté: <em>"¿Cómo puedo automatizar esto?"</em>.</p>
-      <p>Desarrollé mi primera herramienta y el impacto fue inmediato. Pero el momento que lo cambió todo fue cuando un compañero mío, que era abogado a medio tiempo, lo vio en acción. Quedó tan fascinado que me dijo: <strong>"Necesito esto para mi despacho"</strong>. Le dije que sí, y así nació el primer software de MetaStack Labs enfocado en el sector legal.</p>
-      <button class="btn-read-section" data-section="section-1" onclick="readSection('section-1')">🔊 Leer esta sección</button>
-    </section>
-
-    <section class="content-section" id="section-2">
-      <h2><span>02.</span> La Lección del Contador</h2>
-      <p>El éxito con el abogado me motivó a ir por más. Un amigo contador que también trabajaba en el call center, había creado una tabla de Excel para automatizar los cálculos complejos de las tarifas aéreas: dividir montos, sacar porcentajes, repartir entre pasajeros. Cuando la vi, mi mente de ingeniero se encendió. Me dije: <em>"Yo puedo hacerlo mejor"</em>.</p>
-      <p>Y vaya que lo hice. Mientras él hacía múltiples clics en su Excel, mi sistema solo necesitaba el número de reserva. Automáticamente calculaba todo con los porcentajes exactos y un botón para copiar los resultados. Le agregué atajos de teclado y tutoriales paso a paso. Era el sueño de cualquier agente.</p>
-      <button class="btn-read-section" data-section="section-2" onclick="readSection('section-2')">🔊 Leer esta sección</button>
-    </section>
-
-    <section class="content-section" id="section-3">
-      <h2><span>03.</span> El Miedo de los Jefes y la Rebelión</h2>
-      <p>Como en toda historia de innovación, llegó la burocracia. Los jefes de la aerolínea se asustaron; no entendían cómo algo tan rápido y eficiente estaba fuera de su control y me pidieron dejar de usarlo.</p>
-      <p>¿Rendirme? Jamás. Si no podía usarlo para trabajar, lo usaría para jugar. Me encerré a programar y le agregué cuatro videojuegos. Y luego, miré la plataforma oficial de la empresa: solo tenía dos temas, azul y rosa. Me pareció deprimente. Así que diseñé <strong>20 skins</strong>: coches, barcos, deportes. La convertí en una experiencia divertida.</p>
-      <button class="btn-read-section" data-section="section-3" onclick="readSection('section-3')">🔊 Leer esta sección</button>
-    </section>
-
-    <section class="content-section" id="section-4">
-      <h2><span>04.</span> El Nacimiento de MetaStack Labs</h2>
-      <p>Esa experiencia me marcó para siempre. Aprendí que la tecnología no tiene que ser gris, aburrida ni dar miedo. Tiene que ser rápida, precisa y, sobre todo, <strong>tiene que dar gusto usarla</strong>.</p>
-      <p>Hoy, como Fundador y MetaStack Engineer de MetaStack Labs, lidero una red de más de 150 ingenieros (formados en programas como Funval). Construimos software para abogados, contadores e industrias: desde Cronos y Bunker Legal, hasta DCC Toolbox. No hacemos software corporativo tradicional; construimos herramientas que resuelven dolores reales y que te devuelven el tiempo.</p>
-      <button class="btn-read-section" data-section="section-4" onclick="readSection('section-4')">🔊 Leer esta sección</button>
-    </section>
-  </div>
-
-  <div class="cta-group">
-    <a href="https://stacklabs-three.vercel.app/" class="btn btn-primary" target="_blank" rel="noopener">🚀 Conoce el ecosistema</a>
-    <a href="https://wa.me/524464044521" class="btn btn-outline" target="_blank" rel="noopener">💬 WhatsApp 446 404 45 21</a>
-  </div>
-</div>
-
-<footer>MetaStack Labs · Juan Carlos Pérez Martínez — MetaStack Engineer · celides10@gmail.com</footer>
+</main>
+<footer>
+  <nav>
+    <a href="#" onclick="go('neo');return false">Inicio</a>
+    <a href="https://adn-stack-labs.vercel.app/" target="_blank" rel="noopener">Cómo nace MetaStack Labs</a>
+    <a href="https://protocolo-cierre-cero-bp29.vercel.app/" target="_blank" rel="noopener">Contadores · Nivel 1</a>
+    <a href="https://entrega-estatus-vencimiento.vercel.app/" target="_blank" rel="noopener">Contadores · Nivel 2</a>
+    <a href="https://wa.me/524464044521" target="_blank" rel="noopener">WhatsApp 446 404 45 21</a>
+    <a href="mailto:metastacklabs@gmail.com">metastacklabs@gmail.com</a>
+    <a href="mailto:celides10@gmail.com">celides10@gmail.com</a>
+  </nav>
+  © 2026 MetaStack Labs · Desarrollo de software a la medida · Querétaro, México
+</footer>
 
 <script>
-/* ===== 1. TRES MODOS, CON MEMORIA ===== */
-function setTheme(mode){
-  document.body.setAttribute('data-theme', mode);
-  try{ localStorage.setItem('adn-theme', mode); }catch(e){}
-  document.querySelectorAll('[data-theme-btn]').forEach(b=>b.classList.toggle('active', b.getAttribute('data-theme-btn')===mode));
+const WA="524464044521", wa=t=>`https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
+const ST={P:"En producción",T:"Prototipo",V:"En validación",S:"Próximamente"};
+const APPS=[
+{n:"VoxFlow",i:"🎙️",s:"P",t:["neo"],u:"https://traductorvozotexto-qszn.vercel.app/",
+ d:"Traductor de voz en tiempo real: lo lees traducido, lo escuchas con audífonos, o ambos.",
+ l:["Imagina llegar a otro país a trabajar y no entender una sola palabra de lo que dicen a tu alrededor. Daniel llegó de China a México y cada semana se sentaba en una reunión sin poder seguir al maestro.","Ahí nació VoxFlow. Alguien habla, y en segundos lo lees traducido en pantalla, lo escuchas en tu idioma con audífonos, o recibes las dos cosas a la vez. Eliges el idioma de origen y el de destino, y dos motores de inteligencia artificial, Azure y Gemini, buscan la mejor traducción.","No instalas nada ni creas cuentas: abres el navegador en tu celular o computadora. La barrera del idioma no es un destino. Es un problema que ya tiene solución."],
+ b:["Voz a texto traducido en tiempo real","Salida escrita, en audio o las dos a la vez","Manos libres con audífonos","Para viajes, juntas, capacitaciones, eventos y congregaciones","Se adapta a tu marca, tus idiomas y tu tipo de evento"]},
+{n:"DCC Toolbox",i:"⚡",s:"P",t:["neo","callcenter"],u:"https://dcc-suite-enterprise-eskn.vercel.app/",
+ d:"Pega una captura, elige un botón y el caso se documenta solo. Todo corre en tu equipo.",
+ l:["Tienes un cliente en la línea y otro esperando. En pantalla, un sistema viejo donde copiar localizador, nombre, correo y teléfono. Un error de dedo y el caso se cae. La fila no se acorta sola.","Ahora imagina pegar una captura de pantalla. El lector OCR extrae los datos, el sistema autorellena y calcula la compensación o el voucher, y tú eliges un botón con la plantilla que necesitas: escalamiento o comentario del caso. Tú no escribes: supervisas. En atención a clientes, un caso que tomaba unos tres minutos baja a unos veinte segundos.","Y todo ocurre en tu navegador: los datos de tus clientes no se suben a ningún servidor. ¿Cuánto bajaría tu tiempo promedio de atención?"],
+ b:["OCR local de capturas de sistemas legados","Autollenado de los datos del cliente","Cálculos automáticos de compensaciones y vouchers","Plantillas de escalamiento y comentarios del caso","Directorio de extensiones","Bitácora de turno con datos enmascarados"]},
+{n:"Lee por Ti",i:"📖",s:"P",t:["neo"],u:"https://whatsapk-uccl.vercel.app/",
+ d:"Convierte texto, fotos o dictado en voz alta, resaltando cada palabra.",
+ l:["Estás en el tráfico y no puedes leer ese documento. O tu vista está cansada. O leer párrafos largos te agota por dislexia o TDAH. La tecnología nos dio pantallas, pero nos robó los ojos.","Lee por Ti toma un texto pegado, una foto de un documento o tu dictado, y lo lee en voz alta resaltando cada palabra. Toca cualquier palabra y empieza desde ahí. Elige entre la voz del navegador o Kokoro IA, que corre en tu dispositivo sin enviar datos a la nube.","Es tu asistente de lectura y escritura, adaptado a tu ritmo de vida."],
+ b:["Lectura en voz alta con resaltado palabra por palabra","Escaneo de documentos con OCR en español e inglés","Dictado por voz y texto editable","20 temas visuales y modo pantalla completa","Guarda, busca y descarga tus textos"]},
+{n:"SIGIA",i:"🍽️",s:"T",t:["neo"],u:"https://stack-labs-prototiposigia.vercel.app/",
+ d:"Inocuidad alimentaria sin carpetas ni Excel: evidencias e informes en un solo lugar.",
+ l:["Mañana hay auditoría de inocuidad. Tu escritorio es un mar de carpetas, hojas de Excel y fotos de evidencias que no sabes dónde guardaste. Un documento faltante puede costar caro.","SIGIA reúne todo en un solo lugar. Dictas tus hallazgos, el sistema sugiere los requisitos de la norma que aplican, y descargas el informe en Word o PDF, o lo envías por WhatsApp o correo. También puedes consultar la norma con tu voz.","Es un prototipo en prueba: tus datos se guardan solo en tu dispositivo y las respuestas son una guía que no sustituye a un auditor certificado."],
+ b:["Qué documentos pide cada requisito SQF","Informes profesionales en Word o PDF","Consulta por voz con respuestas habladas","Datos de clientes y documentos dirigidos","Letra grande, modo oscuro, español e inglés"]},
+{n:"ShadowPost",i:"📡",s:"T",t:["neo","ventas"],u:"https://shadow-post-k3ww.vercel.app",
+ d:"Genera 3 variaciones de tu oferta, reparte prospectos entre varios WhatsApp y sigue tu ruta.",
+ l:["Publicas el mismo texto en cincuenta grupos y te reportan por repetido. Pierdes alcance, y a veces la cuenta.","ShadowPost toma tu oferta y genera tres variaciones distintas, con urgencia, escasez y beneficio inmediato, para que no publiques lo mismo cada vez. Alterna los enlaces entre dos o más números de WhatsApp para repartir prospectos entre asesores, y un marcador de progreso te muestra en qué grupos ya publicaste.","Pantalla activa mientras trabajas, acceso protegido y diseño para una sola mano."],
+ b:["3 variaciones automáticas de copy con IA","Enrutamiento a varios WhatsApp","Rutas por zonas y control de progreso","Pantalla siempre activa en celular"]},
+{n:"Oracle B2B Shield",i:"🏢",s:"T",t:["neo","ventas"],u:"https://oracle-b2-b-commercial-shield.vercel.app/",d:"Detecta licitaciones y demanda B2B en parques industriales."},
+{n:"Ecosistema de Prospección",i:"🎯",s:"T",t:["neo","ventas"],u:"https://ecosistema-inteligente-de-prospecci.vercel.app/",d:"Enriquece leads y automatiza el contacto outbound con IA."},
+{n:"Target Zones AI Pro",i:"🗺️",s:"T",t:["neo","ventas"],u:"https://zeus-auto-post-pro-gemini-core-v1-0.vercel.app/",d:"Mapa de cobertura y zonas de venta para optimizar territorios."},
+{n:"Vulcan Neuro Copy",i:"✍️",s:"T",t:["neo","ventas"],u:"https://vulcan-neuro-copy-dynamic-engine.vercel.app/",d:"Genera copy y propuestas comerciales con IA."},
+{n:"MindShield AI",i:"🧠",s:"T",t:["neo","ventas"],u:"https://mindshield-ai-talent-cognitive-proj.vercel.app/",d:"Evaluación cognitiva y selección de talento técnico."},
+{n:"Stark Industries AI",i:"🤖",s:"T",t:["neo"],u:"https://stark-industries-tau.vercel.app",d:"Asistente de voz manos libres para piso de producción. Falta conectar la IA."},
+{n:"Protocolo Cierre Cero",i:"✅",s:"P",t:["contadores"],u:"https://protocolo-cierre-cero-bp29.vercel.app/",
+ d:"Nivel 1 · Para contadores independientes. Tus cierres mensuales en 3 pasos, 100% sin IA. $299 MXN/mes.",
+ l:["Si eres contador independiente, esto te pasa todos los meses: tu cliente te manda 50 fotos de tickets por WhatsApp a las 10 PM, y tú pierdes horas organizando archivos y capturando las mismas pólizas en Excel.","Protocolo Cierre Cero lo ordena en 3 pasos: 1) Ingestor de Evidencia, tu cliente sube sus facturas a un link único y el sistema las renombra con fecha y RFC. 2) Generador de Pólizas con Plantilla Maestra, configuras tus cuentas una vez y con un clic sale la póliza completa con IVA. 3) Semáforo Fiscal de Doble Aviso, calendario visual y recordatorio automático a tu cliente. Tú dejas de ser el cobrador.","Plan Fundador: $299 MXN/mes o $2,999 MXN al año. 14 días de prueba gratis, sin tarjeta. 100% sin inteligencia artificial."],
+ b:["Ingestor de Evidencia con link de subida","Generador de Pólizas con plantillas maestras","Semáforo Fiscal con avisos automáticos","Soporte por WhatsApp","100% en la nube, sin contratos"]},
+{n:"Nexus Despacho",i:"🗂️",s:"P",t:["contadores"],u:"https://entrega-estatus-vencimiento.vercel.app/",
+ d:"Nivel 2 · Para despachos de 10 a 30 clientes, con equipo. Entrega. Estatus. Vencimiento. $899 MXN/mes, IVA incluido.",
+ l:["El Nivel 2 no es otro producto. Es el siguiente paso lógico: todo lo de Protocolo Cierre Cero, más el control de todo tu despacho en un solo tablero.","Cada cliente sube sus facturas en su propio portal. Si sube una factura a Gastos, se renombra, se archiva y se asigna sola, con reglas fijas, sin IA adivinando. Sabes quién tiene qué, hasta 5 usuarios, y ves la Balanza y el Estado de Resultados del despacho, con cifras que cuadran.","Plan Fundador: $899 MXN/mes, IVA incluido, o $8,990 al año. 14 días de prueba gratis, sin tarjeta. Demo en vivo con 12 clientes."],
+ b:["Portal por cliente","Flujos con reglas fijas","Asignación a equipo, hasta 5 usuarios","Balanza y Estado de Resultados del despacho","Demo en vivo: 12 clientes, un tablero"]},
+{n:"Analítica Fiscal",i:"📈",s:"S",t:["neo","contadores"],
+ d:"Ciencia de datos para anticipar qué clientes podrían recibir una revisión del SAT.",
+ l:["El SAT cruza datos y detecta patrones. Tú te enteras de que un cliente tiene un problema cuando ya tiene la carta en la mano.","Analítica Fiscal procesará el histórico de tu cartera con modelos estadísticos para señalar inconsistencias, como una deducción atípica o un CFDI mal cruzado, que la autoridad también podría ver. No predice el futuro: te da probabilidades para priorizar a quién revisar primero.","Tú no reaccionas al susto: te anticipas con estrategia."],
+ b:["Revisión de cartera por nivel de riesgo","Alertas de CFDI y deducciones atípicas","Pensado para correr de forma local"]},
+{n:"Bunker Legal",i:"⚖️",s:"P",t:["neo","abogados"],u:"https://bunkerlegal-tzs7.vercel.app/",
+ d:"Registra a tu cliente una vez y genera 10 tipos de documentos legales con un clic.",
+ l:["Cada minuto llenando un contrato es un minuto que no cobras. Y cada dato que subes a la nube es un riesgo para el secreto profesional.","Bunker Legal resuelve las dos cosas. Registras al cliente una sola vez, persona física, moral o con actividad empresarial, y generas con un clic arrendamientos, pagarés, contratos de servicios, compraventa, NDA, laborales y demandas.","Tus datos no salen de tu dispositivo: cero nube, sin mensualidad. Incluye lectura en voz alta con cuatro velocidades y ajuste de letra. El despacho en tu bolsillo: registra una vez, genera siempre."],
+ b:["Ficha de cliente con RFC, CURP, domicilio y representante legal","10 documentos legales con un clic","100% local, sin nube","Lectura en voz alta y letra ajustable"]},
+{n:"Cronos",i:"⏳",s:"P",t:["neo","abogados"],u:"https://cronos-plazos-procesales.vercel.app/",
+ d:"Calcula plazos procesales y redacta el borrador de tu escrito.",
+ l:["Un día de error en un plazo puede significar perder el derecho. Los plazos no son simples sumas: dependen de la materia y de cómo te notificaron.","Cronos calcula días hábiles saltando fines de semana y festivos, según la materia y el tipo de notificación. Además redacta el borrador del escrito con los datos del expediente, la fecha en que surte efectos y el fundamento procesal.","Guardas tu perfil una vez y cada borrador sale con tu membrete, cédula y contacto. Tú agregas los argumentos de fondo y firmas. Siempre revisa fechas y fundamentos antes de presentar."],
+ b:["Cálculo de plazos por materia y tipo de notificación","Borradores de acuse y contestación","Membrete y cédula del despacho en cada escrito"]},
+{n:"ADN MetaStack Labs",i:"🧬",s:"P",t:["neo"],u:"https://adn-stack-labs.vercel.app/",
+ d:"Cómo nace MetaStack Labs: la historia real detrás del código, con video Parte 1 en YouTube y audio en 5 idiomas.",
+ l:["Todo comenzó en un call center de una aerolínea nacional, automatizando tareas repetitivas. Un compañero abogado vio la primera herramienta y pidió software para su despacho. Luego, un amigo contador: su sistema solo pedía el número de reserva, en vez de los cálculos en Excel.","Los jefes prohibieron usarlo. La respuesta fue una rebelión: cuatro videojuegos y 20 skins para una plataforma que solo tenía azul y rosa. Así nació MetaStack Labs.","Lee o escucha la historia completa en la página ADN, con reproductor por fragmentos, 3 modos de color y 5 idiomas."],
+ b:["01 El Primer Creyente (El Abogado)","02 La Lección del Contador","03 El Miedo de los Jefes y la Rebelión","04 El Nacimiento de MetaStack Labs"]},
+{n:"Mapa Satelital NASA",i:"🛰️",s:"T",t:["neo","geo"],u:"https://gemini-perez-investigacion.vercel.app/",
+ d:"Sismos, incendios, clima y eventos naturales en tiempo real con datos públicos de la NASA.",
+ l:["Un sismo detiene una fábrica en Asia. Un huracán cierra un puerto. Un incendio corta una carretera logística. No son solo noticias: son retrasos, pérdidas y movimientos en los mercados.","Esta plataforma se conecta a datos públicos de la NASA, como EONET y Earthdata, y los muestra en un mapa: sismos, incendios activos, temperatura, calidad del aire y eventos naturales. Sirve para ver qué infraestructura y qué cadenas de suministro están en la zona de impacto, y qué materiales y servicios se necesitarán después.","Los datos no cuestan licencia. Quien se anticipa decide mejor; quien reacciona paga la factura."],
+ b:["Eventos naturales en tiempo real","Capas de riesgo sísmico y ambiental","Datos públicos de NASA, sin costo de licencia","Señales para logística, seguros y reconstrucción"]},
+{n:"Plataforma de Riesgo Geoespacial",i:"🌍",s:"V",t:["neo","geo"],d:"Tablero corporativo de riesgo y cumplimiento con reportes auditables. Disponible como primer piloto."},
+{n:"IoT y Sensores",i:"🔌",s:"V",t:["neo","geo"],d:"Sensores de temperatura, vibración y aire conectados al mapa. Disponible como primer piloto."}
+];
+const TABS={
+ neo:{l:"🟢 Inicio",h:'Estás por activar un ecosistema <span>hecho para el futuro</span>',p:"Automatización, inteligencia artificial y privacidad en un solo lugar. El futuro no se espera. Se construye."},
+ ventas:{l:"📈 Ventas B2B",h:'Más pipeline, <span>menos prospección a ciegas</span>',p:"Detecta oportunidades, escribe mejor, reparte leads y mapea territorios."},
+ contadores:{l:"🔵 Contadores",h:'Menos captura. <span>Más estrategia fiscal.</span>',p:"Automatiza cálculos y expedientes. Todo corre local: los datos de tus clientes no salen de tu equipo."},
+ abogados:{l:"🟡 Abogados",h:'Contratos y plazos <span>bajo control.</span>',p:"Documentos en un clic, plazos calculados y confidencialidad en tu propio dispositivo."},
+ callcenter:{l:"🎧 Call Centers",h:'Cada llamada, <span>más rápida y sin errores.</span>',p:"Captura una vez, calcula con un clic y documenta en segundos. Todo corre en tu equipo."},
+ geo:{l:"🛰️ Geoespacial",h:'Entérate antes <span>de que se mueva el mercado.</span>',p:"Datos satelitales convertidos en señales: dónde tiembla, qué operaciones se frenan y qué se va a necesitar."}
+};
+const GEO=`<div class="panel"><b>¿Qué puedes anticipar con datos satelitales?</b><ul>
+<li><b>Terremotos y desastres:</b> dónde ocurren y qué infraestructura queda en la zona.</li>
+<li><b>Mercados:</b> los eventos grandes suelen mover bolsas, divisas y materias primas. Recibes la señal temprana; la decisión de inversión es tuya.</li>
+<li><b>Empresas que cierran o frenan:</b> plantas, puertos y rutas afectadas.</li>
+<li><b>Reconstrucción:</b> qué materiales y servicios harán falta después.</li></ul></div>`;
+const ADN=`<div class="panel adn adn-video"><div class="txt"><h2>🧬 Cómo nace MetaStack Labs</h2><p>Del call center de una aerolínea a software para abogados y contadores. Míralo en video, Parte 1 (1 min), o lee la historia completa con audio en 5 idiomas.</p><div class="acts"><a class="btn" href="https://adn-stack-labs.vercel.app/" target="_blank" rel="noopener">Leer la historia →</a><a class="btn g" href="https://www.youtube.com/@MetaStackLabs" target="_blank" rel="noopener">▶ YouTube · @MetaStackLabs</a></div></div><div class="vid"><iframe src="https://www.youtube.com/embed/tP5zWpVRoEI" title="Cómo nace MetaStack Labs — Parte 1" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe></div></div>`;
+const LEVELS=`<div class="levels">
+<div class="level"><h3>✅ Protocolo Cierre Cero · Nivel 1</h3><div class="price">$299 <small>MXN/mes · o $2,999 al año</small></div><p>Para contadores independientes. Cierres mensuales en 3 pasos, 100% sin IA.</p><ul><li>Ingestor de Evidencia</li><li>Generador de Pólizas</li><li>Semáforo Fiscal</li></ul><a class="btn" href="https://protocolo-cierre-cero-bp29.vercel.app/" target="_blank" rel="noopener">Ver Nivel 1 →</a></div>
+<div class="level hot"><h3>🗂️ Nexus Despacho · Nivel 2</h3><div class="price">$899 <small>MXN/mes · IVA incluido · o $8,990 al año</small></div><p>Para despachos de 10 a 30 clientes, con equipo. Todo lo del Nivel 1, más el tablero completo.</p><ul><li>Portal por cliente</li><li>Flujos con reglas fijas</li><li>Hasta 5 usuarios · Balanza y Estado de Resultados</li></ul><a class="btn" href="https://entrega-estatus-vencimiento.vercel.app/" target="_blank" rel="noopener">Ver Nivel 2 →</a></div>
+</div><p style="color:var(--mu);font-size:.9rem;margin:-8px 0 22px">14 días de prueba gratis, sin tarjeta, en los dos niveles. Primero el Nivel 1, luego el Nivel 2, en secuencia.</p>`;
+
+const $=id=>document.getElementById(id), syn=window.speechSynthesis;
+let cur="neo", z=1, rate=1, S={id:null,q:[],i:0,play:false,tk:0};
+
+function zoom(d){z=Math.min(1.6,Math.max(.8,+(z+d).toFixed(2)));document.documentElement.style.setProperty("--z",z)}
+function go(k){cur=k;render();scrollTo({top:0,behavior:"smooth"})}
+
+/* Mejoras 2026: aparición al hacer scroll + tilt 3D en tarjetas (solo mouse) */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
+function armMotion(){
+  document.querySelectorAll('.card,.sec,.panel').forEach(el=>{el.classList.add('reveal');io.observe(el)});
+  if(!matchMedia('(pointer:fine)').matches)return;
+  document.querySelectorAll('.card').forEach(c=>{
+    c.onmousemove=e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(900px) rotateY(${x*7}deg) rotateX(${-y*7}deg) translateY(-4px)`};
+    c.onmouseleave=()=>{c.style.transform=''};
+  });
 }
-(function initTheme(){
-  var saved=null; try{ saved=localStorage.getItem('adn-theme'); }catch(e){}
-  if(saved==='dark'||saved==='brand'||saved==='apple') setTheme(saved); else setTheme('brand');
-})();
 
-/* ===== 2. AUDIO POR FRAGMENTOS — ESTO ES LO QUE ARREGLA EL FALLO =====
-   Fallos del código anterior:
-   - Un solo utterance con toda la historia (~1.500 palabras). Chrome/Android
-     corta la voz a los pocos segundos con textos largos.
-   - getVoices() se llamaba antes de que las voces cargaran -> voz vacía.
-   - Cambiar velocidad/volumen a mitad de lectura no hacía nada (solo aplica
-     al crear el utterance).
-   - onboundary con charIndex es poco fiable en Android y el scroll en cada
-     evento hacía saltar la página. El conteo de caracteres tampoco cuadraba
-     porque innerText incluía títulos y botones.
-   - pause()/resume() en Android muchas veces no reanuda.
-   Solución: dividir en fragmentos de ~160 caracteres, encadenarlos uno a uno,
-   resaltar por párrafo (no por palabra), y pausar cancelando y reanudando
-   desde el fragmento actual. */
-var synth = window.speechSynthesis;
-var supported = !!synth;
-var queue = [];            // [{text, para, sectionId, sectionTitle}]
-var currentIndex = 0;
-var state = 'idle';        // idle | playing | paused
-var currentRate = 1, currentVolume = 1, selectedVoiceURI = '';
-var currentLang = 'es-MX'; // Español por defecto; English cambia voz y pronunciación, no traduce el texto
-var errorCount = 0, resumeTimer = null, speedTimer = null;
-
-var statusEl = document.getElementById('audio-status');
-var playBtn = document.getElementById('play-btn');
-var progressBar = document.getElementById('progress-bar');
-var progressText = document.getElementById('progress-text');
-var sectionText = document.getElementById('section-text');
-
-function setStatus(t){ statusEl.textContent = t; }
-function setPlayIcon(){ playBtn.textContent = (state==='playing') ? '⏸' : '▶'; }
-
-function splitChunks(text, maxLen){
-  maxLen = maxLen || 160;
-  var sentences = text.match(/[^.!?]+[.!?]+["”)]?\s*|[^.!?]+$/g) || [text];
-  var chunks = [];
-  sentences.forEach(function(s){
-    s = s.trim(); if(!s) return;
-    if(s.length <= maxLen){ chunks.push(s); return; }
-    // Frase larga: cortar por comas / conjunciones
-    var parts = s.split(/,\s+|\s+y\s+|\s+que\s+/);
-    var cur = '';
-    parts.forEach(function(p){
-      if((cur + ' ' + p).trim().length > maxLen && cur){ chunks.push(cur.trim()); cur = p; }
-      else cur = cur ? cur + ' ' + p : p;
+function ui(){
+  document.querySelectorAll(".pl").forEach(p=>{
+    const on=S.play&&p.dataset.id===S.id;
+    p.classList.toggle("on",on);
+    p.querySelector(".p").textContent=on?"⏸":"▶";
+  });
+}
+function speak(){
+  if(!syn)return; syn.cancel();
+  if(S.i>=S.q.length){S.play=false;S.i=0;ui();return}
+  const tk=++S.tk,u=new SpeechSynthesisUtterance(S.q[S.i]);
+  u.lang="es-MX";u.rate=rate;
+  u.onend=()=>{if(tk===S.tk&&S.play){S.i++;speak()}};
+  syn.speak(u);
+}
+function toggle(id,text){
+  if(S.id===id&&S.play){S.play=false;S.tk++;syn&&syn.cancel();ui();return}
+  if(S.id!==id){S.id=id;S.q=text.split(/(?<=[.!?:])\s+/).filter(Boolean);S.i=0}
+  S.play=true;ui();speak();
+}
+function stop(){S.play=false;S.tk++;S.i=0;syn&&syn.cancel();ui()}
+function setRate(v){
+  rate=+v;document.querySelectorAll(".pl input").forEach(r=>r.value=v);
+  document.querySelectorAll(".pl .lb").forEach(l=>l.textContent=rate.toFixed(1)+"x");
+  if(S.play)speak();
+}
+function player(a){
+  const id=a.n, text=[a.n+".",a.d,...a.l,"Beneficios.",...a.b.map(x=>x+".")].join(" ");
+  const d=document.createElement("div");d.className="pl";d.dataset.id=id;
+  d.innerHTML=`<div class="r1"><button class="p" title="Reproducir o pausar">▶</button><button class="s" title="Detener">⏹</button><span class="eq"><i></i><i></i><i></i></span><span class="lb">${rate.toFixed(1)}x</span></div><input type="range" min="0.6" max="2" step="0.1" value="${rate}" aria-label="Velocidad">`;
+  d.querySelector(".p").onclick=()=>toggle(id,text);
+  d.querySelector(".s").onclick=stop;
+  d.querySelector("input").oninput=e=>setRate(e.target.value);
+  return d;
+}
+function makeCard(a,compact){
+  const c=document.createElement("article");c.className="card";
+  c.innerHTML=`<div class="ch"><div class="ic">${a.i}</div><div><h3>${a.n}</h3><span class="pill">${ST[a.s]}</span></div></div><p>${a.d}</p>`;
+  if(!compact&&a.l){
+    const dt=document.createElement("details");
+    dt.innerHTML=`<summary>Saber más</summary><div class="long">${a.l.map(p=>`<p>${p}</p>`).join("")}<b>Qué hace y qué obtienes</b><ul>${a.b.map(x=>`<li>${x}</li>`).join("")}</ul></div>`;
+    dt.querySelector(".long").append(player(a));c.append(dt);
+  }
+  const acts=document.createElement("div");acts.className="acts";
+  if(a.u)acts.innerHTML=`<a class="btn" href="${a.u}" target="_blank" rel="noopener">Probar →</a>`;
+  acts.innerHTML+=`<a class="btn g" href="${wa(`Hola Juan Carlos, vi ${a.n} en MetaStack Labs y quiero ${a.u?"una demo":"más información"}.`)}" target="_blank" rel="noopener">${a.u?"Pedir demo":"Me interesa"}</a>`;
+  c.append(acts);return c;
+}
+function render(){
+  stop();document.body.dataset.t=cur;
+  const T=TABS[cur];$("h1").innerHTML=T.h;$("hp").textContent=T.p;
+  document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.k===cur));
+  $("panel").innerHTML="";
+  $("home").innerHTML="";
+  $("grid").innerHTML="";
+  if(cur==="neo"){
+    // Inicio: ya no es un catálogo largo hacia abajo.
+    // Arriba, la historia; luego, una fila horizontal por cada vertical.
+    $("panel").innerHTML=ADN;
+    const order=["ventas","contadores","abogados","callcenter","geo"];
+    order.forEach(k=>{
+      const list=APPS.filter(a=>a.t.includes(k));
+      if(!list.length)return;
+      const sec=document.createElement("section");sec.className="sec";
+      sec.innerHTML=`<div class="sec-head"><div><h2>${TABS[k].l}</h2><p>${TABS[k].p}</p></div><button type="button">Ver todo →</button></div>`;
+      sec.querySelector("button").onclick=()=>go(k);
+      const row=document.createElement("div");row.className="hrow";
+      list.forEach(a=>row.append(makeCard(a,true)));
+      sec.append(row);$("home").append(sec);
     });
-    if(cur.trim()) chunks.push(cur.trim());
-  });
-  return chunks;
-}
-
-function buildQueue(sectionId){
-  queue = []; currentIndex = 0; errorCount = 0;
-  var sections = sectionId ? [document.getElementById(sectionId)] : Array.from(document.querySelectorAll('.content-section'));
-  sections.forEach(function(sec){
-    if(!sec) return;
-    var title = (sec.querySelector('h2')||{}).textContent || '';
-    sec.querySelectorAll('p').forEach(function(p){
-      var txt = p.textContent.replace(/\s+/g,' ').trim();
-      if(!txt) return;
-      splitChunks(txt).forEach(function(c){ queue.push({text:c, para:p, sectionId:sec.id, sectionTitle:title.trim()}); });
-    });
-  });
-  updateProgress();
-}
-
-function pickVoice(voices){
-  if(!voices.length) return null;
-  var prefix = currentLang.slice(0,2);
-  var pref = [
-    function(v){ return v.lang===currentLang && /google/i.test(v.name); },
-    function(v){ return v.lang===currentLang; },
-    function(v){ return v.lang && v.lang.indexOf(prefix)===0; }
-  ];
-  for(var i=0;i<pref.length;i++){ var f=voices.find(pref[i]); if(f) return f; }
-  return voices[0];
-}
-
-function loadVoices(){
-  if(!supported) return;
-  var prefix = currentLang.slice(0,2);
-  var voices = synth.getVoices().filter(function(v){ return v.lang && v.lang.indexOf(prefix)===0; });
-  var sel = document.getElementById('voice-select');
-  sel.innerHTML = '';
-  if(!voices.length){
-    var o=document.createElement('option'); o.textContent='Cargando voces…'; sel.appendChild(o); return;
-  }
-  voices.forEach(function(v){
-    var o=document.createElement('option'); o.value=v.voiceURI; o.textContent=v.name+' ('+v.lang+')'; sel.appendChild(o);
-  });
-  var best = pickVoice(voices);
-  if(best){ selectedVoiceURI = best.voiceURI; sel.value = best.voiceURI; }
-}
-if(supported){
-  loadVoices();
-  if(typeof synth.onvoiceschanged !== 'undefined') synth.onvoiceschanged = loadVoices;
-  // En Android las voces a veces llegan tarde: reintentar 1s después.
-  setTimeout(loadVoices, 1000);
-} else {
-  setStatus('Tu navegador no soporta lectura en voz alta. Puedes leer la historia directamente.');
-  playBtn.disabled = true;
-}
-
-function changeVoice(uri){ selectedVoiceURI = uri; if(state==='playing') restartCurrentChunk(); }
-function changeLang(lang){
-  currentLang = lang;
-  loadVoices();
-  if(state==='playing') restartCurrentChunk();
-  var names = {'es-MX':'Español','en-US':'English','pt-BR':'Português','fr-FR':'Français','de-DE':'Deutsch'};
-  setStatus('Idioma: ' + (names[lang] || lang) + '. La voz leerá el texto en ese idioma, no lo traduce. Si tu teléfono no tiene esa voz instalada, usará la más cercana.');
-}
-function changeVolume(v){ currentVolume = parseFloat(v); /* se aplica en el siguiente fragmento */ }
-function changeSpeed(rate){
-  currentRate = rate;
-  var label = document.getElementById('speed-value');
-  if(label) label.textContent = rate.toFixed(2).replace(/0+$/,'').replace(/\.$/,'') + 'x';
-  // Al arrastrar la barra no reiniciar en cada paso: esperar a soltar (300 ms sin mover).
-  if(state==='playing'){
-    clearTimeout(speedTimer);
-    speedTimer = setTimeout(restartCurrentChunk, 300);
-  }
-}
-function followReading(){
-  // El reproductor ya NO te regresa solo. Solo salta cuando tú lo pides.
-  if(!queue.length || currentIndex>=queue.length) return;
-  var item = queue[currentIndex];
-  if(item && item.para) item.para.scrollIntoView({behavior:'smooth', block:'center'});
-}
-
-function clearHighlight(){
-  document.querySelectorAll('.reading-highlight').forEach(function(p){ p.classList.remove('reading-highlight'); });
-  document.querySelectorAll('.content-section.playing').forEach(function(s){ s.classList.remove('playing'); });
-  document.querySelectorAll('.btn-read-section.active').forEach(function(b){ b.classList.remove('active'); });
-}
-function highlightCurrent(){
-  if(!queue.length || currentIndex>=queue.length) return;
-  var item = queue[currentIndex];
-  clearHighlight();
-  if(item.para){
-    item.para.classList.add('reading-highlight');
-    var sec = document.getElementById(item.sectionId);
-    if(sec){
-      sec.classList.add('playing');
-      var btn = sec.querySelector('.btn-read-section'); if(btn) btn.classList.add('active');
-    }
-    // Sin scroll automático: si no, cada vez que cambia de párrafo te
-    // regresa a donde va leyendo y no te deja subir a mover la velocidad.
-    // Para volver a donde va, usa el botón "📍 Seguir lectura".
-  }
-  sectionText.textContent = item.sectionTitle || '—';
-}
-function updateProgress(){
-  var total = queue.length, done = Math.min(currentIndex, total);
-  progressBar.style.width = total ? (done/total*100)+'%' : '0%';
-  progressText.textContent = done+' / '+total+' fragmentos';
-}
-
-function startWatchdog(){
-  stopWatchdog();
-  // Truco para Chrome: resume() periódico evita que la voz se quede colgada.
-  resumeTimer = setInterval(function(){ if(state==='playing' && synth && !synth.paused){ try{ synth.resume(); }catch(e){} } }, 4000);
-}
-function stopWatchdog(){ if(resumeTimer){ clearInterval(resumeTimer); resumeTimer=null; } }
-
-function speakCurrent(){
-  if(currentIndex >= queue.length){ finishReading(); return; }
-  var item = queue[currentIndex];
-  highlightCurrent(); updateProgress();
-  setStatus('Reproduciendo… ' + (item.sectionTitle||''));
-  var u = new SpeechSynthesisUtterance(item.text);
-  u.lang = currentLang; u.rate = currentRate; u.volume = currentVolume; u.pitch = 1;
-  var voices = synth.getVoices();
-  var v = voices.find(function(x){ return x.voiceURI===selectedVoiceURI; }) || pickVoice(voices);
-  if(v) u.voice = v;
-  u.onend = function(){
-    if(state!=='playing') return;
-    errorCount = 0; currentIndex++; updateProgress(); speakCurrent();
-  };
-  u.onerror = function(e){
-    if(state!=='playing') return;
-    errorCount++;
-    if(errorCount > 3){ setStatus('El audio se detuvo por un error del navegador. Pulsa reproducir para intentarlo de nuevo.'); stopAudio(); return; }
-    currentIndex++; updateProgress(); setTimeout(speakCurrent, 250);
-  };
-  synth.speak(u);
-}
-function restartCurrentChunk(){
-  if(state!=='playing') return;
-  try{ synth.cancel(); }catch(e){}
-  setTimeout(speakCurrent, 80);
-}
-function finishReading(){
-  state='idle'; stopWatchdog(); setPlayIcon(); clearHighlight(); updateProgress();
-  setStatus('Historia terminada. 🎉');
-  sectionText.textContent='—';
-}
-function stopAudio(){
-  state='idle'; stopWatchdog();
-  try{ synth.cancel(); }catch(e){}
-  currentIndex=0; clearHighlight(); updateProgress(); setPlayIcon();
-  setStatus('Detenido. Pulsa reproducir para empezar de nuevo.');
-  sectionText.textContent='—';
-}
-function togglePlayPause(){
-  if(!supported){ setStatus('Tu navegador no soporta lectura en voz alta.'); return; }
-  if(state==='playing'){
-    // Pausa real en Android: cancelar y reanudar desde el fragmento actual.
-    state='paused'; stopWatchdog();
-    try{ synth.cancel(); }catch(e){}
-    setPlayIcon(); setStatus('Pausado. Pulsa reproducir para continuar donde ibas.');
+    armMotion();
     return;
   }
-  if(state==='paused'){
-    state='playing'; setPlayIcon(); startWatchdog(); speakCurrent(); return;
-  }
-  // idle: empezar la historia completa
-  startGlobal();
+  if(cur==="contadores")$("panel").innerHTML=LEVELS;
+  if(cur==="geo")$("panel").innerHTML=GEO;
+  APPS.filter(a=>a.t.includes(cur)).forEach(a=>$("grid").append(makeCard(a,false)));
+  armMotion();
 }
-function startGlobal(){
-  if(!supported) return;
-  try{ synth.cancel(); }catch(e){}
-  buildQueue(null);
-  if(!queue.length){ setStatus('No hay texto para leer.'); return; }
-  state='playing'; setPlayIcon(); startWatchdog(); speakCurrent();
-}
-function readSection(sectionId){
-  if(!supported){ setStatus('Tu navegador no soporta lectura en voz alta.'); return; }
-  try{ synth.cancel(); }catch(e){}
-  buildQueue(sectionId);
-  if(!queue.length) return;
-  state='playing'; setPlayIcon(); startWatchdog(); speakCurrent();
-  // Sin scroll al reproductor: te quedas en la sección que elegiste.
-}
-// Si el usuario cambia de app/pestaña, pausar para no perder el lugar.
-document.addEventListener('visibilitychange', function(){
-  if(document.hidden && state==='playing') togglePlayPause();
+Object.keys(TABS).forEach(k=>{
+  const b=document.createElement("button");b.dataset.k=k;b.textContent=TABS[k].l;
+  b.onclick=()=>go(k);$("tabs").append(b);
 });
+$("wa1").href=$("wa2").href=wa("Hola Juan Carlos, vi MetaStack Labs y quiero conversar.");
+render();
 </script>
 </body>
 </html>
